@@ -39,6 +39,18 @@ ul{margin:6px 0 0;padding-left:20px}li{margin-bottom:4px}
 .page{display:none}.page.on{display:block}
 .page>section:first-child{border-top:0;padding-top:40px}
 nav a.on{color:var(--ink);font-weight:700;border-bottom:2px solid var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px system-ui,Arial,sans-serif;padding:9px 18px;border-radius:999px;background:var(--acc);color:var(--bg);border:1px solid var(--acc)}
+.btn:hover{text-decoration:none;opacity:.9}
+.btn.off{background:var(--card);color:var(--mute);border-color:var(--line);cursor:default;pointer-events:none}
+.venue{display:inline-block;font:600 13px system-ui,Arial,sans-serif;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:3px 10px;margin-bottom:14px}
+.authors{font:15px system-ui,Arial,sans-serif;margin:0 0 4px}.affil{color:var(--mute);font:13px system-ui,Arial,sans-serif;margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:6px 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font:700 1.8rem system-ui,Arial,sans-serif;color:var(--acc)}.stat span{color:var(--mute);font:13px system-ui,Arial,sans-serif}
+.tbl{width:100%;border-collapse:collapse;font:14px system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tblwrap{overflow-x:auto}
+a.card{display:block;color:inherit}a.card:hover{text-decoration:none;border-color:var(--acc)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font:14px system-ui,Arial,sans-serif}
 @media(max-width:560px){.hero h1{font-size:1.9rem}}
 </style>
@@ -72,7 +84,7 @@ To be precise, my research interests are not limited to  multimodal LLMs, AI for
 <section id="news">
 <h2>News &amp; Updates</h2>
 <div class="item"><div class="row"><b>Paper accepted at NeurIPS workshop WiML 2026</b><span class="date">2026</span></div>
-<p>“RADXAI: Evidence Grounded and Verifiable Reasoning for Medical VLMs Using Radiology Data” has been accepted at the NeurIPS workshop WiML 2026.</p></div>
+<p>“RADXAI: Evidence Grounded and Verifiable Reasoning for Medical VLMs Using Radiology Data” has been accepted at the NeurIPS workshop WiML 2026. <a href="#radxai">Project page &rarr;</a></p></div>
 
 <div class="item"><div class="row"><b>Joined IIT Hyderabad as Post-Doctoral Researcher</b><span class="date"> March 2026</span></div>
 <p>Working at CSED, IIT Hyderabad on AI in healthcare: Med VLMs, multimodal fusion and alignment, and hallucination reduction in vision-language models.</p></div>
@@ -133,6 +145,7 @@ To be precise, my research interests are not limited to  multimodal LLMs, AI for
 <div class="page" id="page-projects"><section id="projects">
 <h2>Student Projects</h2>
 <div class="grid">
+<a class="card" href="#radxai"><h3>RadXAI</h3><p>Evidence-grounded and verifiable reasoning for medical VLMs using radiology data.</p><span class="tag">WiML @ NeurIPS 2026</span></a>
 <div class="card"><h3>a</h3><span class="tag">Project</span></div>
 <div class="card"><h3>b</h3><span class="tag">Project</span></div>
 <div class="card"><h3>c</h3><span class="tag">Project</span></div>
@@ -142,6 +155,46 @@ To be precise, my research interests are not limited to  multimodal LLMs, AI for
 </section>
 
 </div>
+<div class="page" id="page-radxai"><section id="radxai">
+<span class="venue">WiML Workshop @ NeurIPS 2026</span>
+<h1 style="font-size:2rem;line-height:1.2;margin:0 0 12px">RadXAI: Evidence-Grounded and Verifiable Reasoning for Medical VLMs Using Radiology Data</h1>
+<p class="authors">Shahira K C<sup>1</sup>, Abhimanyu Prajapati<sup>1</sup>, Sai Jagarlamudi<sup>1</sup>, Sagar Bisht<sup>2</sup>, Koleti Yashwanth Chowdary<sup>1</sup>, C. Krishna Mohan<sup>1</sup></p>
+<p class="affil"><sup>1</sup>Indian Institute of Technology Hyderabad &nbsp;&middot;&nbsp; <sup>2</sup>Indian Institute of Science Education and Research (IISER) Berhampur</p>
+<div class="links" style="margin-bottom:8px"><a id="arxiv-btn" class="btn off" href="#" target="_blank" rel="noopener">arXiv &middot; coming soon</a></div>
+</section>
+
+<section>
+<h2>Abstract</h2>
+<p>Medical vision-language models (VLMs) can report findings that are not present in the image, and these hallucinations are poorly captured by text-generation metrics. RadXAI grounds a medical VLM in similar chest X-rays and their reports, retrieved with Visual Retrieval-Augmented Generation (V-RAG), using LLaVA-1.5-7B as the backbone. We measure hallucination directly with <i>test_vqa</i>, a balanced Yes/No probing benchmark built on CheXpert Plus, MIMIC-CXR and IU X-Ray, and evaluate a base model, a domain-adapted model and a V-RAG-finetuned model under three retrieval conditions: no retrieval, random retrieval and relevant retrieval. On CheXpert Plus, finding-level precision rises from 0.549 (base model, no retrieval) to 0.844, cutting the hallucination rate from 45.1% to 15.6%. We further explore reinforcement learning with verifiable rewards to decide when retrieval is worth invoking, and ground the reported findings in image regions with MAIRA-2 for expert review.</p>
+</section>
+
+<section>
+<h2>Key results</h2>
+<div class="stats">
+<div class="stat"><b>15.6%</b><span>hallucination rate, from 45.1%</span></div>
+<div class="stat"><b>0.844</b><span>finding-level precision, from 0.549</span></div>
+<div class="stat"><b>+0.472</b><span>MCC, from +0.159</span></div>
+</div>
+<p style="color:var(--mute);font-size:.95rem">CheXpert Plus, base LLaVA without retrieval vs. the V-RAG-finetuned model with retrieval. Hallucination rate = 1 &minus; precision.</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>V-RAG-finetuned model, with retrieval</th><th>Precision</th><th>Recall</th><th>MCC</th></tr>
+<tr><td>CheXpert Plus (n = 6,940)</td><td>0.844</td><td>0.541</td><td>+0.472</td></tr>
+<tr><td>MIMIC-CXR (n = 7,056)</td><td>0.850</td><td>0.509</td><td>+0.458</td></tr>
+<tr><td>IU X-Ray (n = 3,076)</td><td>0.837</td><td>0.350</td><td>+0.346</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Method</h2>
+<ul>
+<li><b>Retrieval:</b> CheXzero embeddings and a FAISS index retrieve the three most similar image&ndash;report pairs from CheXpert Plus.</li>
+<li><b>Generation:</b> the retrieved cases are interleaved with the query X-ray and passed to a LoRA-finetuned LLaVA-1.5-7B.</li>
+<li><b>Evaluation:</b> <i>test_vqa</i> asks balanced, sibling-safe Yes/No questions about findings, so a false &ldquo;Yes&rdquo; is directly a hallucination.</li>
+<li><b>Relevance matters:</b> no retrieval &lt; random retrieval &lt; relevant retrieval holds for both trained models on all three datasets.</li>
+<li><b>Grounding:</b> MAIRA-2 localizes reported findings with bounding boxes, reviewed by medical practitioners in an evaluation app.</li>
+</ul>
+</section>
+</div>
 </main>
 
 <footer id="contact"><div class="wrap">
@@ -149,14 +202,18 @@ Contact: <a href="mailto:kcshahira@gmail.com">kcshahira@gmail.com</a> · <a href
 </div></footer>
 <script>
 (function(){
-var names=["home","students","projects"];
+/* Paste the arXiv link here once the paper is posted, e.g. "https://arxiv.org/abs/2612.xxxxx" */
+var ARXIV_URL="";
+var b=document.getElementById("arxiv-btn");
+if(b&&ARXIV_URL){b.href=ARXIV_URL;b.textContent="arXiv";b.classList.remove("off");}
+var names=["home","students","projects","radxai"];
 function show(){
 var n=(location.hash||"#home").slice(1);
 if(names.indexOf(n)<0)n="home";
 names.forEach(function(k){
 document.getElementById("page-"+k).classList.toggle("on",k===n);
 var a=document.querySelector('nav a[data-p="'+k+'"]');
-if(a)a.classList.toggle("on",k===n);
+if(a)a.classList.toggle("on",k===n||(k==="projects"&&n==="radxai"));
 });
 window.scrollTo(0,0);
 }
